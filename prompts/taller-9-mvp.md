@@ -16,3 +16,18 @@ Implementa la entrada del niño: SessionMiddleware en app/main.py, dependencias 
 ```
 
 **Resultado:** Se implementó en el primer intento; pasaron todas las pruebas (31 passed) y `ruff check .` reportó `All checks passed!`.
+
+## Pantalla de juego
+
+**Objetivo:** implementar la pantalla de juego, evaluación de respuestas en el servidor y registro de intentos en hora de Colombia.
+
+**Herramienta y modelo:** Antigravity (Gemini 4 Hydrogen Medium).
+
+**Prompt:**
+
+```text
+Lee AGENTS.md, specs/spec.md, app/modelos/__init__.py, app/rutas/dependencias.py, app/rutas/paginas.py, app/servicios/actividades.py, tests/aceptacion/conftest.py y tests/aceptacion/test_juego.py.
+Implementa app/servicios/fechas.py (ahora_colombia), actualiza Intento.fecha con sa_column=Column(DateTime), agrega app/servicios/juego.py, app/rutas/juego.py (tags=["Juego"]), plantillas juego.html y jugar.html, y app/static/juego.js sin exponer respuesta_correcta antes de responder.
+```
+
+**Resultado:** Se implementó en el primer intento; las 46 pruebas (incluidas las 15 de `test_juego.py`) y `ruff check .` pasaron en verde.

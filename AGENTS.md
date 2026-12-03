@@ -2,7 +2,7 @@
 Contexto del proyecto para los agentes de IA. Léalo antes de cualquier cambio.
 ## Proyecto
 Plataforma web lúdica de cursos para niños.
-- Curso: Matemáticas | Mecánica: Estrellas
+- Curso: Matemáticas | Mecánica: Misiones e insignias
 - Roles: docente y niño. El niño entra con código de clase y avatar, sin correo.
 ## Stack
 - Python 3.11+, FastAPI, Jinja2
@@ -32,4 +32,5 @@ Plataforma web lúdica de cursos para niños.
 desarrollador.
 - Al iniciar cada sesión, leer STATE.md.
 ## Lecciones aprendidas
-Registre aquí reglas para no repetir errores.
+- Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (`B008`).
+- En `app/datos_iniciales.py`, mantener las líneas dentro de 100 caracteres para cumplir con la regla `E501` de Ruff.

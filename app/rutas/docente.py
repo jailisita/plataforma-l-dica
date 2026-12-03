@@ -3,8 +3,9 @@
 from fastapi import APIRouter, HTTPException, Request, Response, status
 from pydantic import BaseModel
 
-from app.rutas.dependencias import SesionDep
+from app.rutas.dependencias import DocenteDep, SesionDep
 from app.servicios import docentes as servicio_docentes
+from app.servicios import reporte as servicio_reporte
 
 router = APIRouter(tags=["Docente"])
 
@@ -34,3 +35,11 @@ def salida_docente(request: Request):
     """Cierra la sesión del docente."""
     request.session.pop("docente_id", None)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get("/api/reporte")
+def reporte_progreso(
+    docente: DocenteDep, sesion: SesionDep, alias: str | None = None
+):
+    """Devuelve el reporte de progreso por niño, con filtro opcional por alias."""
+    return servicio_reporte.generar_reporte(sesion, alias)

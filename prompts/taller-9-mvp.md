@@ -61,3 +61,18 @@ Agrega Docente en app/modelos/__init__.py, PBKDF2-SHA256 (600 000 iteraciones, s
 ```
 
 **Resultado:** Se implementó en el primer intento; las 65 pruebas (incluidas las 12 de `test_docente.py` y las 12 actualizadas de `test_actividades.py`) y `ruff check .` pasaron en verde.
+
+## Reporte de progreso
+
+**Objetivo:** implementar el reporte de progreso del docente en `/api/reporte` y `/docente/reporte`.
+
+**Herramienta y modelo:** Antigravity (Gemini 4 Hydrogen Medium).
+
+**Prompt:**
+
+```text
+Lee AGENTS.md, specs/spec.md, app/modelos/__init__.py, app/rutas/dependencias.py, app/rutas/docente.py, app/rutas/paginas.py y tests/aceptacion/test_reporte.py.
+Crea app/servicios/reporte.py con generar_reporte(sesion, alias) ordenada por alias (intentos, actividades_completadas sin repetir, tiempo_juego_segundos), agrega GET /api/reporte en app/rutas/docente.py protegido con docente_actual, y crea /docente/reporte y /docente/salir con app/templates/reporte.html.
+```
+
+**Resultado:** Se implementó en el primer intento; las 70 pruebas (incluidas las 5 de `test_reporte.py`) y `ruff check .` pasaron en verde.

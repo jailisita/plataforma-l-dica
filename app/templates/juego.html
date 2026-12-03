@@ -1,18 +1,39 @@
 {% extends "base.html" %}
-{% block titulo %}Mis actividades{% endblock %}
+{% block titulo %}Mis misiones y actividades{% endblock %}
 {% block contenido %}
 <main class="contenedor">
   <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="72" height="72">
   <h1>¡Hola, {{ nino.alias }}!</h1>
-  <p class="subtitulo">Elige una actividad para comenzar a jugar.</p>
+  <p class="subtitulo">Completa actividades con 60 % o más para ganar insignias.</p>
 
-  <section class="tarjeta enlaces">
-    {% for actividad in actividades %}
+  {% for mision in misiones %}
+  <section class="tarjeta" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 6px 0; color: var(--morado);">{{ mision.nombre }}</h2>
+    {% if mision.historia %}
+    <p class="ayuda" style="margin: 0 0 8px 0;">{{ mision.historia }}</p>
+    {% endif %}
+    <p class="ayuda" style="font-weight: 700;">
+      Progreso: {{ mision.completadas }} de {{ mision.total }} actividades
+      {% if mision.insignia %}
+      — ¡Insignia ganada!
+      {% endif %}
+    </p>
+    <div class="enlaces" style="margin-top: 12px;">
+      {% for actividad in mision.actividades %}
+      <a href="/juego/{{ actividad.id }}" class="boton boton-principal">{{ actividad.titulo }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  {% if otras_actividades %}
+  <section class="tarjeta enlaces" style="margin-bottom: 16px;">
+    <h2 style="margin: 0; color: var(--morado);">Otras actividades</h2>
+    {% for actividad in otras_actividades %}
     <a href="/juego/{{ actividad.id }}" class="boton boton-principal">{{ actividad.titulo }}</a>
-    {% else %}
-    <p class="ayuda">Aún no hay actividades disponibles.</p>
     {% endfor %}
   </section>
+  {% endif %}
 
   <form method="post" action="/salir" class="enlaces">
     <button type="submit" class="boton">Salir</button>

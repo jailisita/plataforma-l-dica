@@ -70,8 +70,21 @@
     estadoEl.textContent = "¡Actividad terminada!";
     enunciadoEl.textContent = `Aciertos: ${intento.aciertos} de ${intento.total} (${intento.porcentaje}%)`;
     opcionesEl.innerHTML = "";
-    retroEl.textContent = "";
     btnSiguiente.style.display = "none";
+
+    const progResp = await fetch("/api/progreso");
+    if (progResp.ok) {
+      const prog = await progResp.json();
+      const ganadas = (prog.misiones || []).filter((m) => m.insignia).map((m) => m.nombre);
+      if (ganadas.length > 0) {
+        retroEl.textContent = `¡Insignia ganada en: ${ganadas.join(", ")}!`;
+        retroEl.style.color = "var(--morado)";
+      } else {
+        retroEl.textContent = "";
+      }
+    } else {
+      retroEl.textContent = "";
+    }
   }
 
   btnSiguiente.addEventListener("click", () => {

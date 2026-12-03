@@ -31,3 +31,18 @@ Implementa app/servicios/fechas.py (ahora_colombia), actualiza Intento.fecha con
 ```
 
 **Resultado:** Se implementó en el primer intento; las 46 pruebas (incluidas las 15 de `test_juego.py`) y `ruff check .` pasaron en verde.
+
+## Regla de la mecánica
+
+**Objetivo:** implementar la mecánica Misiones e insignias en `app/servicios/mecanica.py` según `specs/contrato-mecanica.md`.
+
+**Herramienta y modelo:** Antigravity (Gemini 4 Hydrogen Medium).
+
+**Prompt:**
+
+```text
+Lee AGENTS.md, specs/respuestas-cliente.md, specs/contrato-mecanica.md, app/modelos/__init__.py, app/datos_iniciales.py, app/servicios/juego.py, app/rutas/juego.py, app/rutas/paginas.py, app/templates/juego.html, app/static/juego.js y tests/aceptacion/test_mecanica_misiones.py.
+Agrega los modelos Mision, InsigniaGanada y Actividad.mision_id, implementa app/servicios/mecanica.py (UMBRAL = 60, progreso_mision, otorgar_insignias, insignias, al_registrar_intento, progreso), expón GET /api/progreso, conecta al_registrar_intento en POST /api/intentos y actualiza la carga inicial y /juego.
+```
+
+**Resultado:** Se implementó la mecánica Misiones e insignias; las 53 pruebas (incluidas las 7 de `test_mecanica_misiones.py`) y `ruff check .` pasaron en verde.

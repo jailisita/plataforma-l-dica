@@ -10,6 +10,7 @@ from app.esquemas import (
     RespuestaSalida,
 )
 from app.modelos import Actividad, Intento, Pregunta
+from app.servicios import mecanica
 
 
 def obtener_actividad_para_jugar(sesion: Session, actividad_id: int) -> ActividadJuegoSalida | None:
@@ -61,6 +62,7 @@ def registrar_intento(
     sesion.add(intento)
     sesion.commit()
     sesion.refresh(intento)
+    mecanica.al_registrar_intento(sesion, nino_id)
     porcentaje = round((intento.aciertos / intento.total) * 100)
     return IntentoSalida(
         id=intento.id,

@@ -6,12 +6,13 @@ from typing import Annotated
 from fastapi import APIRouter, Form, Request, status
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
+from sqlmodel import select
 
 from app import proyecto
-from app.modelos import Nino
+from app.modelos import Actividad, Mision, Nino
 from app.rutas.dependencias import SesionDep
-from app.servicios import actividades as servicio_actividades
 from app.servicios import juego as servicio_juego
+from app.servicios import mecanica as servicio_mecanica
 from app.servicios import ninos as servicio_ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
@@ -105,11 +106,34 @@ def pagina_juego(request: Request, sesion: SesionDep):
     nino = _nino_de_sesion(request, sesion)
     if nino is None:
         return RedirectResponse(url="/entrar", status_code=status.HTTP_303_SEE_OTHER)
-    actividades = servicio_actividades.listar_actividades(sesion)
+    misiones = sesion.exec(select(Mision).order_by(Mision.id)).all()
+    todas_actividades = sesion.exec(
+        select(Actividad).order_by(Actividad.orden, Actividad.id)
+    ).all()
+    ganadas = set(servicio_mecanica.insignias(sesion, nino.id))
+    misiones_vista = []
+    for mision in misiones:
+        completadas, total = servicio_mecanica.progreso_mision(sesion, nino.id, mision.id)
+        misiones_vista.append(
+            {
+                "id": mision.id,
+                "nombre": mision.nombre,
+                "historia": mision.historia,
+                "completadas": completadas,
+                "total": total,
+                "insignia": mision.id in ganadas,
+                "actividades": [a for a in todas_actividades if a.mision_id == mision.id],
+            }
+        )
+    otras_actividades = [a for a in todas_actividades if a.mision_id is None]
     return plantillas.TemplateResponse(
         request,
         "juego.html",
-        {"nino": nino, "actividades": actividades},
+        {
+            "nino": nino,
+            "misiones": misiones_vista,
+            "otras_actividades": otras_actividades,
+        },
     )
 
 

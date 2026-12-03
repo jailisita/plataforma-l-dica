@@ -2,7 +2,7 @@
 
 from sqlmodel import Session, select
 
-from app.modelos import Actividad, Clase, Nino, Pregunta
+from app.modelos import Actividad, Clase, Mision, Nino, Pregunta
 
 ACTIVIDADES_INICIALES = [
     {
@@ -130,11 +130,21 @@ def cargar_datos_iniciales(sesion: Session) -> None:
     ]
     sesion.add_all(ninos)
 
+    mision = Mision(
+        nombre="Aventura Matemática",
+        historia=(
+            "Supera los tres desafíos de números y figuras para ganar la insignia del explorador."
+        ),
+    )
+    sesion.add(mision)
+    sesion.flush()
+
     for datos_act in ACTIVIDADES_INICIALES:
         actividad = Actividad(
             titulo=datos_act["titulo"],
             descripcion=datos_act["descripcion"],
             orden=datos_act["orden"],
+            mision_id=mision.id,
         )
         sesion.add(actividad)
         sesion.flush()

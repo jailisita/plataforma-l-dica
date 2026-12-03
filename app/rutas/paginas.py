@@ -11,6 +11,7 @@ from sqlmodel import select
 from app import proyecto
 from app.modelos import Actividad, Mision, Nino
 from app.rutas.dependencias import SesionDep
+from app.servicios import docentes as servicio_docentes
 from app.servicios import juego as servicio_juego
 from app.servicios import mecanica as servicio_mecanica
 from app.servicios import ninos as servicio_ninos
@@ -156,3 +157,27 @@ def pagina_jugar_actividad(actividad_id: int, request: Request, sesion: SesionDe
 def salir_nino(request: Request):
     request.session.pop("nino_id", None)
     return RedirectResponse(url="/entrar", status_code=status.HTTP_303_SEE_OTHER)
+
+
+@router.get("/docente/ingreso", response_class=HTMLResponse)
+def pagina_docente_ingreso(request: Request):
+    return plantillas.TemplateResponse(request, "docente_ingreso.html", {"aviso": None})
+
+
+@router.post("/docente/ingreso")
+def procesar_docente_ingreso(
+    usuario: Annotated[str, Form()],
+    contrasena: Annotated[str, Form()],
+    request: Request,
+    sesion: SesionDep,
+):
+    docente = servicio_docentes.autenticar(sesion, usuario, contrasena)
+    if docente is None:
+        return plantillas.TemplateResponse(
+            request,
+            "docente_ingreso.html",
+            {"aviso": "Usuario o contraseña incorrectos."},
+            status_code=status.HTTP_401_UNAUTHORIZED,
+        )
+    request.session["docente_id"] = docente.id
+    return RedirectResponse(url="/docente/reporte", status_code=status.HTTP_303_SEE_OTHER)

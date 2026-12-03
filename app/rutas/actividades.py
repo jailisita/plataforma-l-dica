@@ -1,16 +1,12 @@
 """Rutas REST para la gestión de actividades del curso."""
 
-from typing import Annotated
+from fastapi import APIRouter, HTTPException, Response, status
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
-from sqlmodel import Session
-
-from app.db import obtener_sesion
 from app.esquemas import ActividadEntrada, ActividadSalida
+from app.rutas.dependencias import DocenteDep, SesionDep
 from app.servicios import actividades as servicio_actividades
 
 router = APIRouter(prefix="/api/actividades", tags=["Actividades"])
-SesionDep = Annotated[Session, Depends(obtener_sesion)]
 
 
 @router.get("", response_model=list[ActividadSalida])
@@ -20,7 +16,7 @@ def listar(sesion: SesionDep):
 
 
 @router.post("", response_model=ActividadSalida, status_code=status.HTTP_201_CREATED)
-def crear(datos: ActividadEntrada, sesion: SesionDep):
+def crear(datos: ActividadEntrada, docente: DocenteDep, sesion: SesionDep):
     """Crea una nueva actividad con sus preguntas."""
     return servicio_actividades.crear_actividad(sesion, datos)
 
@@ -35,7 +31,7 @@ def obtener(actividad_id: int, sesion: SesionDep):
 
 
 @router.put("/{actividad_id}", response_model=ActividadSalida)
-def actualizar(actividad_id: int, datos: ActividadEntrada, sesion: SesionDep):
+def actualizar(actividad_id: int, datos: ActividadEntrada, docente: DocenteDep, sesion: SesionDep):
     """Actualiza una actividad existente y reemplaza sus preguntas."""
     actividad = servicio_actividades.actualizar_actividad(sesion, actividad_id, datos)
     if actividad is None:
@@ -44,7 +40,7 @@ def actualizar(actividad_id: int, datos: ActividadEntrada, sesion: SesionDep):
 
 
 @router.delete("/{actividad_id}", status_code=status.HTTP_204_NO_CONTENT)
-def eliminar(actividad_id: int, sesion: SesionDep):
+def eliminar(actividad_id: int, docente: DocenteDep, sesion: SesionDep):
     """Elimina una actividad y sus preguntas."""
     eliminada = servicio_actividades.eliminar_actividad(sesion, actividad_id)
     if not eliminada:

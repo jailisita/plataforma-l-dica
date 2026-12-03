@@ -46,3 +46,18 @@ Agrega los modelos Mision, InsigniaGanada y Actividad.mision_id, implementa app/
 ```
 
 **Resultado:** Se implementó la mecánica Misiones e insignias; las 53 pruebas (incluidas las 7 de `test_mecanica_misiones.py`) y `ruff check .` pasaron en verde.
+
+## Acceso del docente
+
+**Objetivo:** implementar la autenticación del docente con hash PBKDF2-SHA256 y proteger POST/PUT/DELETE de `/api/actividades`.
+
+**Herramienta y modelo:** Antigravity (Gemini 4 Hydrogen Medium).
+
+**Prompt:**
+
+```text
+Lee AGENTS.md, specs/spec.md, app/modelos/__init__.py, app/rutas/dependencias.py, app/rutas/actividades.py, app/rutas/paginas.py, app/datos_iniciales.py, app/main.py, .env.example, tests/aceptacion/conftest.py, tests/aceptacion/test_docente.py y tests/aceptacion/test_actividades.py.
+Agrega Docente en app/modelos/__init__.py, PBKDF2-SHA256 (600 000 iteraciones, sal de 16 bytes, hmac.compare_digest) en app/servicios/seguridad.py, crear_docente y autenticar en app/servicios/docentes.py, docente_actual en app/rutas/dependencias.py, rutas en app/rutas/docente.py, protección en app/rutas/actividades.py, carga del docente inicial desde DOCENTE_CONTRASENA y /docente/ingreso.
+```
+
+**Resultado:** Se implementó en el primer intento; las 65 pruebas (incluidas las 12 de `test_docente.py` y las 12 actualizadas de `test_actividades.py`) y `ruff check .` pasaron en verde.

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Ingreso del docente{% endblock %}
+{% block contenido %}
+<main class="contenedor">
+  <div class="logo">★</div>
+  <h1>Ingreso del docente</h1>
+  <p class="subtitulo">Inicia sesión para consultar el progreso de tu clase.</p>
+  <section class="tarjeta">
+    {% if aviso %}
+    <p class="ayuda" style="color: var(--coral); font-weight: 700;">{{ aviso }}</p>
+    {% endif %}
+    <form method="post" action="/docente/ingreso" class="enlaces">
+      <div style="text-align: left;">
+        <label for="usuario"><strong>Usuario</strong></label>
+        <input id="usuario" type="text" name="usuario" required style="width: 100%; padding: 10px; margin-top: 4px; border-radius: 10px; border: 2px solid var(--morado);">
+      </div>
+      <div style="text-align: left;">
+        <label for="contrasena"><strong>Contraseña</strong></label>
+        <input id="contrasena" type="password" name="contrasena" required style="width: 100%; padding: 10px; margin-top: 4px; border-radius: 10px; border: 2px solid var(--morado);">
+      </div>
+      <button type="submit" class="boton boton-principal">Ingresar</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

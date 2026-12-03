@@ -51,6 +51,14 @@ class InsigniaGanada(SQLModel, table=True):
     mision_id: int = Field(foreign_key="mision.id")
 
 
+class Docente(SQLModel, table=True):
+    """Usuario docente con credenciales protegidas por hash."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True, index=True)
+    hash_contrasena: str
+
+
 class Pregunta(SQLModel, table=True):
     """Pregunta de selección múltiple asociada a una actividad."""
 

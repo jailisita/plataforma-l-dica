@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Reporte de progreso{% endblock %}
+{% block contenido %}
+<main class="contenedor" style="max-width: 720px;">
+  <h1>Reporte de progreso</h1>
+  <p class="subtitulo">Avance de los niños en el curso.</p>
+
+  <section class="tarjeta" style="margin-bottom: 16px;">
+    <form method="get" action="/docente/reporte" style="display: flex; gap: 8px; margin-bottom: 16px;">
+      <input
+        type="text"
+        name="alias"
+        value="{{ alias }}"
+        placeholder="Buscar por alias..."
+        style="flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--morado);"
+      >
+      <button type="submit" class="boton boton-principal">Buscar</button>
+    </form>
+
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead>
+        <tr style="border-bottom: 2px solid var(--turquesa);">
+          <th style="padding: 8px;">Avatar</th>
+          <th style="padding: 8px;">Alias</th>
+          <th style="padding: 8px;">Intentos</th>
+          <th style="padding: 8px;">Actividades</th>
+          <th style="padding: 8px;">Tiempo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fila in filas %}
+        <tr style="border-bottom: 1px solid #e2e8f0;">
+          <td style="padding: 8px;">
+            <img src="/static/avatares/{{ fila.avatar }}.svg" alt="{{ fila.avatar }}" width="32" height="32">
+          </td>
+          <td style="padding: 8px; font-weight: 700;">{{ fila.alias }}</td>
+          <td style="padding: 8px;">{{ fila.intentos }}</td>
+          <td style="padding: 8px;">{{ fila.actividades_completadas }}</td>
+          <td style="padding: 8px;">{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }} min</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" style="padding: 12px; text-align: center;">No se encontraron niños.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <form method="post" action="/docente/salir" class="enlaces">
+    <button type="submit" class="boton">Salir</button>
+  </form>
+</main>
+{% endblock %}

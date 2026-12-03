@@ -16,3 +16,20 @@ Redacta en specs/spec.md la especificación del MVP de la plataforma (curso Mate
 ```
 
 **Resultado:** Se redactó `specs/spec.md` con las 6 historias de usuario (H1–H6), criterios medibles Dado/Cuando/Entonces alineados a la mecánica Misiones e insignias (umbral de 60 %, progreso por misión e insignia única) y tabla de dudas abiertas con supuestos.
+
+## Modelo de datos
+
+**Objetivo:** crear los modelos, `app/db.py`, el `lifespan` en `app/main.py` y el diagrama entidad-relación en `specs/plan.md`.
+
+**Herramienta y modelo:** Antigravity (Gemini 4 Hydrogen Medium).
+
+**Prompt:**
+
+```text
+Lee AGENTS.md, specs/spec.md, specs/plan.md y app/main.py.
+Crea en app/modelos/__init__.py los modelos SQLModel Clase, Nino, Actividad, Pregunta (opciones en columna JSON) e Intento según el contrato de datos.
+Crea app/db.py con URL_BASE_DATOS desde DATABASE_URL, motor, crear_tablas() y obtener_sesion().
+Agrega el lifespan en app/main.py llamando a crear_tablas() y el diagrama erDiagram en specs/plan.md.
+```
+
+**Resultado:** Se implementaron las 5 entidades en `app/modelos/__init__.py`, la conexión y creación de tablas en `app/db.py`, el ciclo de vida en `app/main.py` y el diagrama Mermaid en `specs/plan.md`. `pytest -v` (7 passed) y `ruff check .` (All checks passed!) en verde.

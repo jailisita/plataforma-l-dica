@@ -48,3 +48,18 @@ Implementa la API CRUD de /api/actividades con esquemas Pydantic en app/esquemas
 ```
 
 **Resultado:** Se implementó en el primer intento; las 19 pruebas (7 existentes + 12 de `test_actividades.py`) pasaron y `ruff check .` reportó `All checks passed!`.
+
+## Contenido inicial
+
+**Objetivo:** cargar 3 actividades de 5 preguntas del curso de Matemáticas.
+
+**Herramienta y modelo:** Antigravity (Gemini 4 Hydrogen Medium).
+
+**Prompt:**
+
+```text
+Lee AGENTS.md, specs/encargo.md, specs/respuestas-cliente.md, app/modelos/__init__.py, app/main.py y tests/aceptacion/test_datos_iniciales.py.
+Crea en app/datos_iniciales.py la función cargar_datos_iniciales(sesion) que cargue de forma idempotente 1 clase (código de 6 caracteres), 3 niños con alias de animales y avatares válidos, y 3 actividades de Matemáticas de 5 preguntas cada una para niños de 6 a 10 años, y llámala desde el lifespan de app/main.py.
+```
+
+**Resultado:** Se crearon las 3 actividades (15 preguntas revisadas de Matemáticas para 6–10 años) y se verificó idempotencia; todas las pruebas de `pytest -v` (21 passed) y `ruff check .` pasaron.

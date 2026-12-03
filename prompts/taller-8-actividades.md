@@ -33,3 +33,18 @@ Agrega el lifespan en app/main.py llamando a crear_tablas() y el diagrama erDiag
 ```
 
 **Resultado:** Se implementaron las 5 entidades en `app/modelos/__init__.py`, la conexión y creación de tablas en `app/db.py`, el ciclo de vida en `app/main.py` y el diagrama Mermaid en `specs/plan.md`. `pytest -v` (7 passed) y `ruff check .` (All checks passed!) en verde.
+
+## API de actividades
+
+**Objetivo:** implementar el CRUD de actividades hasta que pasen las pruebas de aceptación.
+
+**Herramienta y modelo:** Antigravity (Gemini 4 Hydrogen Medium).
+
+**Prompt:**
+
+```text
+Lee AGENTS.md, la historia H1 de specs/spec.md, app/modelos/__init__.py, app/db.py, tests/aceptacion/conftest.py y tests/aceptacion/test_actividades.py.
+Implementa la API CRUD de /api/actividades con esquemas Pydantic en app/esquemas.py, lógica en app/servicios/actividades.py, rutas en app/rutas/actividades.py (tags=["Actividades"], Annotated[Session, Depends(obtener_sesion)]) y registra el router en app/main.py sin modificar tests/.
+```
+
+**Resultado:** Se implementó en el primer intento; las 19 pruebas (7 existentes + 12 de `test_actividades.py`) pasaron y `ruff check .` reportó `All checks passed!`.

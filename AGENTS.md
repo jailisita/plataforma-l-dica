@@ -34,3 +34,4 @@ desarrollador.
 ## Lecciones aprendidas
 - Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (`B008`).
 - En `app/datos_iniciales.py`, mantener las líneas dentro de 100 caracteres para cumplir con la regla `E501` de Ruff.
+- Los campos `datetime` se declaran con `sa_column=Column(DateTime)` y se guardan en hora de Colombia, porque SQLModel rechaza fechas sin zona horaria en otras columnas.

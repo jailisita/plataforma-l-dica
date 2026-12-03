@@ -76,3 +76,18 @@ Crea app/servicios/reporte.py con generar_reporte(sesion, alias) ordenada por al
 ```
 
 **Resultado:** Se implementó en el primer intento; las 70 pruebas (incluidas las 5 de `test_reporte.py`) y `ruff check .` pasaron en verde.
+
+## Versión 1.0
+
+**Objetivo:** documentar el producto en `README.md`, actualizar la versión a `1.0.0`, `STATE.md` y `AGENTS.md`.
+
+**Herramienta y modelo:** Antigravity (Gemini 4 Hydrogen Medium).
+
+**Prompt:**
+
+```text
+Lee AGENTS.md, STATE.md, specs/spec.md, specs/respuestas-cliente.md, specs/contrato-mecanica.md, app/proyecto.py, requirements.txt, .env.example, render.yaml y .github/workflows.
+Reescribe README.md para la versión 1.0.0 con las ocho secciones en orden (Descripción, Funcionalidades, Requisitos, Ejecución local, Pruebas, Despliegue, Dirección pública y Limitaciones conocidas), sin contraseñas ni claves reales.
+```
+
+**Resultado:** Se actualizó `README.md`, `app/proyecto.py` (`VERSION = "1.0.0"`), `STATE.md` y `AGENTS.md`; las 70 pruebas y `ruff check .` pasaron en verde.
